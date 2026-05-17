@@ -1,53 +1,44 @@
-# Google Photos Takeout Helper Neo 📸
+# google photos takeout helper neo - debloated
 
-[![Downloads](https://img.shields.io/github/downloads/Xentraxx/GooglePhotosTakeoutHelper_Neo/total?label=downloads)](https://github.com/Xentraxx/GooglePhotosTakeoutHelper_Neo/releases/)
-[![Issues](https://img.shields.io/github/issues-closed/Xentraxx/GooglePhotosTakeoutHelper_Neo?label=resolved%20issues)](https://github.com/Xentraxx/GooglePhotosTakeoutHelper_Neo/issues)
+simplified windows-only version of gpth neo. removes albums, interactive prompts, and unnecessary features.
 
-Transform your chaotic Google Photos Takeout into organized photo libraries with proper dates, albums, and metadata.
+## quick start
 
-**Acknowledgment**: This project is based on the original work by [TheLastGimbus](https://github.com/TheLastGimbus/GooglePhotosTakeoutHelper). We are grateful for their foundational contributions to the Google Photos Takeout ecosystem.
-Also thank you to @jaimetur for your significant contributions to this fork!
+1. download `gpth.exe` from releases
+2. create a `Takeout` folder next to `gpth.exe`
+3. extract your google takeout photos into `Takeout/`
+4. run: `gpth.exe`
+5. photos organized in `Outtake/` folder
 
-**Important temporary note**: The  `--transform-pixel-mp` modes are pretty broken and still work in progress, so I recommend not using them for the time being. I will look into that at a later date. Pull requests which fix the reported issues are welcome.
+## what was removed
 
-## What This Tool Does
+- albums (completely ignored now)
+- interactive prompts (no questions asked)
+- multi-platform support (windows only)
+- unnecessary cli options
 
-When you export photos from Google Photos using [Google Takeout](https://takeout.google.com/), you get a mess of folders with weird `.json` files, broken timestamps and many many edge cases like truncated file names etc.
+## what still works
 
-This tool fixes and organises everything.
+- date extraction from json, exif, filenames, folders
+- file deduplication
+- extension fixing
+- media organization
 
-### Why Use This Fork? Main Benefits Over GooglePhotosTakeoutHelper & immich-go
+## usage
 
-**This tool addresses real pain points users face with other solutions, and adds unique features for a safer, more reliable migration:**
+```
+gpth.exe                           # use defaults (./Takeout → ./Outtake)
+gpth.exe --divide-to-dates 2       # year/month folders
+gpth.exe --divide-to-dates 3       # year/month/day folders
+gpth.exe --verbose                 # see details
+gpth.exe --input x --output y      # custom paths
+```
 
-- **Works with all Google Takeout exports**: No need to set your Google account language to English. Handles non-English exports and normalizes folder names (even with hidden Unicode spaces) so no photos are missed (You can check the supported languages here: [constants.dart](https://github.com/Xentraxx/GooglePhotosTakeoutHelper_Neo/blob/master/lib/common/constants/constants.dart).
-- **Preserves all your data**: Album-only photos, RAW files, and special folders (Archive, Locked Folder, etc.) are processed or clearly reported. No silent skipping or accidental data loss.
-- **Flexible album handling**: Multiple strategies (shortcuts, hardlinks, JSON, etc.) with safe defaults and clear documentation. You choose how albums are organized.
-- **Advanced duplicate detection**: Detailed logs show exactly which files are skipped or merged. If any operation fails for a certain file, it is transparent.
-- **Superior EXIF and metadata restoration**: Recovers missing timestamps and GPS/location data in your media files.
-- **Smart extension and format fixing**: Automatically corrects mismatches between file extensions and actual content (e.g., .heic files that are really JPEGs), preventing failures in downstream tools. Skips RAW/TIFF files safely.
-- **Motion Photo & special format support**: Handles Pixel Motion Photos (.MP, .MV) and sidecar files intelligently, avoiding unnecessary warnings or useless uploads.
-- **User-friendly error handling**: Actionable error messages and troubleshooting tips for common issues (permissions, missing dependencies, etc.).
-- **Safer migration**: Ensures all files are processed or clearly reported if skipped, reducing risk of accidental data loss.
+see `gpth.exe --help` for all options
 
-#### Pain Points Solved (Compared to Other Tools)
+## based on
 
-- No more missing photos due to non-standard folder names or non-English exports (common in GooglePhotosTakeoutHelper)
-- No more unexplained process failures or cryptic logs (common in immich-go)
-- No more silent skipping of RAW, album-only, or special-folder files
-- No more ambiguous duplicate detection. Logs are clear and actionable
-- No more files uploaded without extensions or missing metadata.
-
-**In short:** This tool is designed for reliability, transparency, and maximum data preservation—solving the real-world problems users report with other migration tools.
-**Note**: This tool moves files by default to avoid using extra disk space. Always keep backups of your original Takeout files!
-
-Please note the [wiki](https://github.com/Xentraxx/GooglePhotosTakeoutHelper/wiki) is not yet complete but contains more technical details if you are looking for more information about how everything works. Contributions are welcome!
-
-## Installation & Setup
-
-### 1. Download GPTH
-
-Download the latest executable from [releases](https://github.com/Xentraxx/GooglePhotosTakeoutHelper/releases)
+fork of [GooglePhotosTakeoutHelper Neo](https://github.com/Xentraxx/GooglePhotosTakeoutHelper)
 
 **Building from Source:**
 ```bash
